@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Ticket — Egyptian Steel IT Helpdesk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="es-navbar navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="dashboard.html">
+        <img src="logo.png" alt="Egyptian Steel" onerror="this.style.display='none'" />
+        <div class="brand-label">
+          <span class="brand-name">Egyptian Steel</span>
+          <span class="brand-module">IT Helpdesk</span>
+        </div>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <i class="bi bi-list text-white fs-4"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i>Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link active" href="submit-ticket.html"><i class="bi bi-plus-circle"></i>New Ticket</a></li>
+          <li class="nav-item"><a class="nav-link" href="my-tickets.html"><i class="bi bi-ticket-perforated"></i>My Tickets</a></li>
+          <li class="nav-item ms-2">
+            <div class="user-badge" id="userBadge" style="cursor:pointer;" data-bs-toggle="dropdown">
+              <div class="avatar" id="userAvatar">?</div>
+              <span id="userName" style="font-size:0.88rem; font-weight:600;"></span>
+              <i class="bi bi-chevron-down" style="font-size:0.7rem; opacity:0.7;"></i>
+            </div>
+            <ul class="dropdown-menu dropdown-menu-end mt-2" style="min-width:180px; border-radius:var(--es-radius-sm);">
+              <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>My Profile</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- App Layout -->
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="es-sidebar">
+      <div class="sidebar-section">Main</div>
+      <a class="sidebar-link" href="dashboard.html"><i class="bi bi-speedometer2"></i>Dashboard</a>
+      <a class="sidebar-link active" href="submit-ticket.html"><i class="bi bi-plus-circle"></i>Submit Ticket</a>
+      <a class="sidebar-link" href="my-tickets.html"><i class="bi bi-ticket-perforated"></i>My Tickets</a>
+
+      <div class="sidebar-section">Categories</div>
+      <a class="sidebar-link" href="my-tickets.html?filter=Hardware"><i class="bi bi-pc-display"></i>Hardware Issues</a>
+      <a class="sidebar-link" href="my-tickets.html?filter=Network"><i class="bi bi-wifi"></i>Network Issues</a>
+      <a class="sidebar-link" href="my-tickets.html?filter=Software"><i class="bi bi-app-indicator"></i>Software Issues</a>
+      <a class="sidebar-link" href="my-tickets.html?filter=Email"><i class="bi bi-envelope"></i>Email & Accounts</a>
+
+      <div class="sidebar-section">Account</div>
+      <a class="sidebar-link" href="#"><i class="bi bi-person-circle"></i>My Profile</a>
+      <a class="sidebar-link" href="#" id="sidebarLogout"><i class="bi bi-box-arrow-right"></i>Sign Out</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="es-main">
+      <div class="page-header">
+        <h2><i class="bi bi-plus-circle me-2" style="color:var(--es-green)"></i>Submit IT Ticket</h2>
+        <p>Report an issue to the IT support team. We'll respond as soon as possible.</p>
+      </div>
+
+      <!-- Success Banner (hidden initially) -->
+      <div id="successBanner" class="d-none mb-4 p-4 rounded-3 text-center" style="background: var(--es-light-green); border: 2px solid var(--es-green);">
+        <i class="bi bi-check-circle-fill" style="font-size:2.5rem; color:var(--es-green);"></i>
+        <h5 class="mt-3" style="color:var(--es-dark-green); font-weight:700;">Ticket Submitted Successfully!</h5>
+        <p style="color:var(--es-mid-green); margin-bottom:0;">
+          Your ticket <strong id="ticketRefId"></strong> has been submitted. The IT team will review it shortly.
+        </p>
+        <div class="mt-3 d-flex gap-2 justify-content-center flex-wrap">
+          <a href="my-tickets.html" class="btn btn-es-primary">View My Tickets</a>
+          <button class="btn btn-es-outline" onclick="resetForm()">Submit Another</button>
+        </div>
+      </div>
+
+      <!-- Ticket Form -->
+      <div class="ticket-form-card" id="ticketFormCard">
+        <form id="ticketForm" novalidate>
+
+          <!-- Issue Details -->
+          <div class="form-section-title"><i class="bi bi-info-circle me-2"></i>Issue Details</div>
+
+          <div class="mb-3">
+            <label for="subject" class="form-label">Subject / Title <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="subject" placeholder="e.g. Cannot connect to company Wi-Fi" required maxlength="120" />
+            <div class="d-flex justify-content-end mt-1">
+              <small id="subjectCount" style="color:var(--es-gray-600); font-size:0.75rem;">0 / 120</small>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label for="category" class="form-label">Category <span class="text-danger">*</span></label>
+              <select class="form-select" id="category" required>
+                <option value="" disabled selected>Select issue category</option>
+                <option value="Hardware">🖥️ Hardware (PC, Printer, Monitor…)</option>
+                <option value="Network">📡 Network / Internet / Wi-Fi</option>
+                <option value="Software">💾 Software / Application</option>
+                <option value="Email">📧 Email / Account Access</option>
+                <option value="Phone">📞 Phone / VoIP</option>
+                <option value="Security">🔒 Security / Virus / Malware</option>
+                <option value="Other">❓ Other</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="location" class="form-label">Location / Office <span class="text-danger">*</span></label>
+              <select class="form-select" id="location" required>
+                <option value="" disabled selected>Select your location</option>
+                <option>Head Office — Cairo</option>
+                <option>Factory — Beni Suef</option>
+                <option>Factory — 6th of October</option>
+                <option>Branch — Alexandria</option>
+                <option>Branch — Mansoura</option>
+                <option>Remote / Work From Home</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label">Detailed Description <span class="text-danger">*</span></label>
+            <textarea class="form-control" id="description" rows="5"
+              placeholder="Please describe the issue in detail:&#10;• What exactly is happening?&#10;• When did it start?&#10;• What have you already tried?&#10;• Any error messages?" required></textarea>
+          </div>
+
+          <!-- Priority -->
+          <div class="form-section-title"><i class="bi bi-exclamation-triangle me-2"></i>Priority & Impact</div>
+
+          <div class="mb-3">
+            <label class="form-label">Priority Level <span class="text-danger">*</span></label>
+            <div class="priority-group">
+              <div class="priority-option">
+                <input type="radio" name="priority" id="pLow" value="Low" />
+                <label for="pLow" class="priority-label low">🟢 Low</label>
+              </div>
+              <div class="priority-option">
+                <input type="radio" name="priority" id="pMedium" value="Medium" checked />
+                <label for="pMedium" class="priority-label medium">🟡 Medium</label>
+              </div>
+              <div class="priority-option">
+                <input type="radio" name="priority" id="pHigh" value="High" />
+                <label for="pHigh" class="priority-label high">🔴 High</label>
+              </div>
+              <div class="priority-option">
+                <input type="radio" name="priority" id="pCritical" value="Critical" />
+                <label for="pCritical" class="priority-label critical">🚨 Critical</label>
+              </div>
+            </div>
+            <small class="text-muted" style="font-size:0.78rem; margin-top:6px; display:block;" id="priorityHint">
+              Medium: Issue is affecting your work but has a workaround.
+            </small>
+          </div>
+
+          <div class="mb-3">
+            <label for="affectedUsers" class="form-label">Number of Affected Employees</label>
+            <select class="form-select" id="affectedUsers">
+              <option value="1" selected>Just me (1)</option>
+              <option value="2-5">2–5 employees</option>
+              <option value="6-10">6–10 employees</option>
+              <option value="11+">More than 10 employees</option>
+              <option value="Entire dept">Entire department</option>
+            </select>
+          </div>
+
+          <!-- Device Info -->
+          <div class="form-section-title"><i class="bi bi-laptop me-2"></i>Device Information</div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label for="deviceType" class="form-label">Device Type</label>
+              <select class="form-select" id="deviceType">
+                <option value="" selected>Not applicable</option>
+                <option>Desktop PC</option>
+                <option>Laptop</option>
+                <option>Printer</option>
+                <option>Scanner</option>
+                <option>Phone / Mobile</option>
+                <option>Network Equipment</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="assetTag" class="form-label">Asset Tag / Serial No.</label>
+              <input type="text" class="form-control" id="assetTag" placeholder="e.g. ES-PC-0042" />
+            </div>
+          </div>
+
+          <!-- Attachment -->
+          <div class="form-section-title"><i class="bi bi-paperclip me-2"></i>Attachments</div>
+
+          <div class="mb-4">
+            <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+              <i class="bi bi-cloud-upload d-block"></i>
+              <p><span>Click to upload</span> or drag & drop</p>
+              <p style="font-size:0.75rem; margin-top:4px;">Screenshots, error logs (PNG, JPG, PDF, TXT — max 10MB)</p>
+            </div>
+            <input type="file" id="fileInput" class="d-none" multiple accept="image/*,.pdf,.txt,.log" />
+            <div id="fileList" class="mt-2"></div>
+          </div>
+
+          <!-- Alert -->
+          <div id="formAlert" class="alert alert-danger d-none mb-3" role="alert">
+            <i class="bi bi-exclamation-circle me-2"></i><span id="formAlertMsg"></span>
+          </div>
+
+          <!-- Actions -->
+          <div class="d-flex gap-3 justify-content-end flex-wrap">
+            <a href="dashboard.html" class="btn btn-es-outline">
+              <i class="bi bi-x-lg me-2"></i>Cancel
+            </a>
+            <button type="submit" class="btn btn-es-primary px-4">
+              <i class="bi bi-send me-2"></i>Submit Ticket
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="es-toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Auth guard
+    const user = JSON.parse(sessionStorage.getItem('es_current_user') || 'null');
+    if (!user) window.location.href = 'index.html';
+
+    document.getElementById('userName').textContent = user.name.split(' ')[0];
+    document.getElementById('userAvatar').textContent = user.name.charAt(0).toUpperCase();
+
+    // Logout
+    ['logoutBtn', 'sidebarLogout'].forEach(id => {
+      document.getElementById(id)?.addEventListener('click', function (e) {
+        e.preventDefault();
+        sessionStorage.removeItem('es_current_user');
+        window.location.href = 'index.html';
+      });
+    });
+
+    // Pre-select category from URL param
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('category')) {
+      document.getElementById('category').value = params.get('category');
+    }
+
+    // Subject character count
+    document.getElementById('subject').addEventListener('input', function () {
+      document.getElementById('subjectCount').textContent = `${this.value.length} / 120`;
+    });
+
+    // Priority hints
+    const hints = {
+      Low: 'Low: Minor inconvenience, can continue working normally.',
+      Medium: 'Medium: Issue is affecting your work but has a workaround.',
+      High: 'High: Severely impacting your ability to work.',
+      Critical: 'Critical: Complete work stoppage or security threat!'
+    };
+    document.querySelectorAll('input[name="priority"]').forEach(radio => {
+      radio.addEventListener('change', function () {
+        document.getElementById('priorityHint').textContent = hints[this.value] || '';
+      });
+    });
+
+    // File upload
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    let selectedFiles = [];
+
+    fileInput.addEventListener('change', function () {
+      selectedFiles = Array.from(this.files);
+      renderFileList();
+    });
+
+    uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+    uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+    uploadArea.addEventListener('drop', function (e) {
+      e.preventDefault();
+      uploadArea.classList.remove('dragover');
+      selectedFiles = Array.from(e.dataTransfer.files);
+      renderFileList();
+    });
+
+    function renderFileList() {
+      const list = document.getElementById('fileList');
+      if (!selectedFiles.length) { list.innerHTML = ''; return; }
+      list.innerHTML = selectedFiles.map((f, i) => `
+        <div class="d-flex align-items-center gap-2 mt-1 p-2 rounded" style="background:var(--es-light-green); font-size:0.82rem;">
+          <i class="bi bi-file-earmark text-success"></i>
+          <span class="flex-grow-1">${f.name}</span>
+          <span style="color:var(--es-gray-600);">${(f.size / 1024).toFixed(1)} KB</span>
+          <button type="button" class="btn btn-sm p-0 ms-1" style="color:#EF4444;" onclick="removeFile(${i})">
+            <i class="bi bi-x-circle"></i>
+          </button>
+        </div>`).join('');
+    }
+
+    function removeFile(idx) {
+      selectedFiles.splice(idx, 1);
+      renderFileList();
+    }
+
+    // Form submit
+    document.getElementById('ticketForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const alert = document.getElementById('formAlert');
+      const alertMsg = document.getElementById('formAlertMsg');
+
+      const subject = document.getElementById('subject').value.trim();
+      const category = document.getElementById('category').value;
+      const location = document.getElementById('location').value;
+      const description = document.getElementById('description').value.trim();
+      const priority = document.querySelector('input[name="priority"]:checked')?.value;
+
+      if (!subject || !category || !location || !description || !priority) {
+        alert.classList.remove('d-none');
+        alertMsg.textContent = 'Please fill in all required fields marked with *.';
+        return;
+      }
+
+      const tickets = JSON.parse(localStorage.getItem('es_tickets') || '[]');
+      const ticketId = 'TKT-' + String(tickets.length + 1).padStart(4, '0');
+
+      const ticket = {
+        id: ticketId,
+        subject,
+        category,
+        location,
+        description,
+        priority,
+        affectedUsers: document.getElementById('affectedUsers').value,
+        deviceType: document.getElementById('deviceType').value,
+        assetTag: document.getElementById('assetTag').value.trim(),
+        status: 'Open',
+        submittedBy: user.email,
+        submittedByName: user.name,
+        department: user.department,
+        date: new Date().toISOString(),
+        lastUpdate: new Date().toISOString(),
+        attachments: selectedFiles.map(f => f.name)
+      };
+
+      tickets.push(ticket);
+      localStorage.setItem('es_tickets', JSON.stringify(tickets));
+
+      // Show success
+      document.getElementById('ticketFormCard').classList.add('d-none');
+      document.getElementById('ticketRefId').textContent = ticketId;
+      document.getElementById('successBanner').classList.remove('d-none');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    function resetForm() {
+      document.getElementById('ticketForm').reset();
+      document.getElementById('fileList').innerHTML = '';
+      selectedFiles = [];
+      document.getElementById('successBanner').classList.add('d-none');
+      document.getElementById('ticketFormCard').classList.remove('d-none');
+      document.getElementById('subjectCount').textContent = '0 / 120';
+    }
+  </script>
+</body>
+</html>

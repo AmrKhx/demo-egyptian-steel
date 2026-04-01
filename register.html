@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Egyptian Steel IT Helpdesk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page" style="padding: 30px 20px;">
+
+  <div class="auth-card" style="max-width: 540px;">
+
+    <!-- Logo -->
+    <div class="auth-logo">
+      <img src="logo.png" alt="Egyptian Steel" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block'" />
+      <div id="logo-fallback" style="display:none; font-size:2.2rem; color: var(--es-green);">
+        <i class="bi bi-circle-square"></i>
+      </div>
+      <div class="brand-text">Egyptian Steel</div>
+      <div class="brand-sub">حديد المصريين — IT Helpdesk Portal</div>
+    </div>
+
+    <h4 class="auth-title">Create Account</h4>
+    <p class="auth-subtitle">Register to access the IT support system</p>
+
+    <!-- Alert -->
+    <div id="regAlert" class="alert d-none" role="alert">
+      <i class="bi bi-exclamation-circle me-2"></i><span id="regAlertMsg"></span>
+    </div>
+
+    <form id="registerForm" novalidate>
+
+      <!-- Full Name -->
+      <div class="mb-3">
+        <label for="fullName" class="form-label">Full Name</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-person"></i></span>
+          <input type="text" class="form-control" id="fullName" placeholder="Ahmed Mohamed" required />
+        </div>
+      </div>
+
+      <!-- Employee ID & Department (side by side) -->
+      <div class="row g-3 mb-3">
+        <div class="col-6">
+          <label for="employeeId" class="form-label">Employee ID</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-badge-id"></i></span>
+            <input type="text" class="form-control" id="employeeId" placeholder="ES-0001" required />
+          </div>
+        </div>
+        <div class="col-6">
+          <label for="department" class="form-label">Department</label>
+          <select class="form-select" id="department" required>
+            <option value="" disabled selected>Select dept.</option>
+            <option>IT</option>
+            <option>Finance</option>
+            <option>HR</option>
+            <option>Operations</option>
+            <option>Sales</option>
+            <option>Maintenance</option>
+            <option>Logistics</option>
+            <option>Management</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="regEmail" class="form-label">Work Email</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input type="email" class="form-control" id="regEmail" placeholder="name@egyptiansteel.com" required />
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div class="mb-3">
+        <label for="phone" class="form-label">Phone Number <small class="text-muted fw-normal">(optional)</small></label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+          <input type="tel" class="form-control" id="phone" placeholder="+20 10x xxxx xxxx" />
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-1">
+        <label for="regPassword" class="form-label">Password</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <input type="password" class="form-control" id="regPassword" placeholder="Create a strong password" required />
+          <button class="btn btn-outline-secondary" type="button" id="toggleReg">
+            <i class="bi bi-eye" id="toggleRegIcon"></i>
+          </button>
+        </div>
+        <div class="strength-bar mt-2"><div class="strength-fill" id="strengthFill"></div></div>
+        <div class="strength-text" id="strengthText" style="color:var(--es-gray-600);"></div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-4">
+        <label for="confirmPassword" class="form-label">Confirm Password</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+          <input type="password" class="form-control" id="confirmPassword" placeholder="Repeat your password" required />
+        </div>
+      </div>
+
+      <!-- Terms -->
+      <div class="form-check mb-4">
+        <input class="form-check-input" type="checkbox" id="agreeTerms" required />
+        <label class="form-check-label" for="agreeTerms" style="font-size:0.85rem;">
+          I agree to the internal IT usage policies and data privacy terms.
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-es-primary w-100 py-2">
+        <i class="bi bi-person-plus me-2"></i>Create Account
+      </button>
+    </form>
+
+    <div class="auth-divider">already registered?</div>
+
+    <p class="text-center" style="font-size:0.88rem;">
+      <a href="index.html" class="fw-bold" style="color: var(--es-mid-green);">
+        <i class="bi bi-arrow-left me-1"></i>Back to Sign In
+      </a>
+    </p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Toggle password
+    document.getElementById('toggleReg').addEventListener('click', function () {
+      const pwd = document.getElementById('regPassword');
+      const icon = document.getElementById('toggleRegIcon');
+      pwd.type = pwd.type === 'password' ? 'text' : 'password';
+      icon.className = pwd.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+    });
+
+    // Password strength
+    document.getElementById('regPassword').addEventListener('input', function () {
+      const val = this.value;
+      const fill = document.getElementById('strengthFill');
+      const text = document.getElementById('strengthText');
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      const configs = [
+        { w: '0%',   c: '#EF4444', label: '' },
+        { w: '25%',  c: '#EF4444', label: 'Weak' },
+        { w: '50%',  c: '#F59E0B', label: 'Fair' },
+        { w: '75%',  c: '#3B82F6', label: 'Good' },
+        { w: '100%', c: '#16A34A', label: 'Strong' },
+      ];
+      fill.style.width = configs[score].w;
+      fill.style.background = configs[score].c;
+      text.textContent = val.length ? configs[score].label : '';
+      text.style.color = configs[score].c;
+    });
+
+    // Register form
+    document.getElementById('registerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const alert = document.getElementById('regAlert');
+      const alertMsg = document.getElementById('regAlertMsg');
+
+      const name = document.getElementById('fullName').value.trim();
+      const empId = document.getElementById('employeeId').value.trim();
+      const dept = document.getElementById('department').value;
+      const email = document.getElementById('regEmail').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const pwd = document.getElementById('regPassword').value;
+      const confirmPwd = document.getElementById('confirmPassword').value;
+      const agreed = document.getElementById('agreeTerms').checked;
+
+      const showError = (msg) => {
+        alert.className = 'alert alert-danger';
+        alertMsg.textContent = msg;
+        alert.classList.remove('d-none');
+        alert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+
+      if (!name || !empId || !dept || !email || !pwd || !confirmPwd) {
+        return showError('Please fill in all required fields.');
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return showError('Please enter a valid email address.');
+      }
+      if (pwd.length < 8) {
+        return showError('Password must be at least 8 characters long.');
+      }
+      if (pwd !== confirmPwd) {
+        return showError('Passwords do not match.');
+      }
+      if (!agreed) {
+        return showError('You must agree to the usage policies.');
+      }
+
+      let users = JSON.parse(localStorage.getItem('es_users') || '[]');
+      if (users.find(u => u.email === email)) {
+        return showError('An account with this email already exists.');
+      }
+      if (users.find(u => u.employeeId === empId)) {
+        return showError('Employee ID is already registered.');
+      }
+
+      const newUser = { name, email, password: pwd, department: dept, employeeId: empId, phone, role: 'employee' };
+      users.push(newUser);
+      localStorage.setItem('es_users', JSON.stringify(users));
+
+      // Success
+      alert.className = 'alert alert-success';
+      alertMsg.textContent = 'Account created successfully! Redirecting to sign in…';
+      alert.classList.remove('d-none');
+
+      setTimeout(() => window.location.href = 'index.html', 1800);
+    });
+  </script>
+</body>
+</html>

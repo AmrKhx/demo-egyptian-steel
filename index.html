@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Egyptian Steel IT Helpdesk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-card">
+
+    <!-- Logo -->
+    <div class="auth-logo">
+      <img src="logo.png" alt="Egyptian Steel" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block'" />
+      <div id="logo-fallback" style="display:none; font-size:2.2rem; color: var(--es-green);">
+        <i class="bi bi-circle-square"></i>
+      </div>
+      <div class="brand-text">Egyptian Steel</div>
+      <div class="brand-sub">حديد المصريين — IT Helpdesk Portal</div>
+    </div>
+
+    <h4 class="auth-title">Welcome Back</h4>
+    <p class="auth-subtitle">Sign in to access your IT support dashboard</p>
+
+    <!-- Alert -->
+    <div id="loginAlert" class="alert alert-danger d-none" role="alert">
+      <i class="bi bi-exclamation-circle me-2"></i><span id="loginAlertMsg"></span>
+    </div>
+
+    <!-- Form -->
+    <form id="loginForm" novalidate>
+      <div class="mb-3">
+        <label for="email" class="form-label">Employee Email</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input type="email" class="form-control" id="email" placeholder="name@egyptiansteel.com" required autocomplete="email" />
+        </div>
+        <div class="invalid-feedback">Please enter a valid email.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <input type="password" class="form-control" id="password" placeholder="Enter your password" required autocomplete="current-password" />
+          <button class="btn btn-outline-secondary" type="button" id="togglePassword" tabindex="-1">
+            <i class="bi bi-eye" id="toggleIcon"></i>
+          </button>
+        </div>
+        <div class="invalid-feedback">Password is required.</div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="rememberMe" />
+          <label class="form-check-label" for="rememberMe" style="font-size:0.85rem;">Remember me</label>
+        </div>
+        <a href="#" class="text-sm" style="font-size:0.85rem;">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-es-primary w-100 py-2">
+        <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+      </button>
+    </form>
+
+    <div class="auth-divider">or</div>
+
+    <p class="text-center" style="font-size:0.88rem; color: var(--es-gray-600);">
+      Don't have an account?
+      <a href="register.html" class="fw-bold" style="color: var(--es-mid-green);">Create Account</a>
+    </p>
+
+    <p class="text-center mt-4" style="font-size:0.75rem; color: var(--es-gray-600);">
+      <i class="bi bi-shield-lock me-1"></i>Secured by Egyptian Steel IT Department
+    </p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Demo account hint
+    const demoHint = document.createElement('div');
+    demoHint.className = 'mt-3 p-2 rounded text-center';
+    demoHint.style.cssText = 'background:rgba(255,255,255,0.15);font-size:0.78rem;color:var(--es-mid-green);border:1px dashed var(--es-gray-200)';
+    demoHint.innerHTML = '<i class="bi bi-info-circle me-1"></i>Demo: <strong>admin@egyptiansteel.com</strong> / <strong>Admin@123</strong>';
+    document.querySelector('.auth-card').appendChild(demoHint);
+
+    // Toggle password visibility
+    document.getElementById('togglePassword').addEventListener('click', function () {
+      const pwd = document.getElementById('password');
+      const icon = document.getElementById('toggleIcon');
+      if (pwd.type === 'password') {
+        pwd.type = 'text';
+        icon.className = 'bi bi-eye-slash';
+      } else {
+        pwd.type = 'password';
+        icon.className = 'bi bi-eye';
+      }
+    });
+
+    // Login form submit
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const alert = document.getElementById('loginAlert');
+      const alertMsg = document.getElementById('loginAlertMsg');
+
+      // Seed default admin if none exist
+      let users = JSON.parse(localStorage.getItem('es_users') || '[]');
+      if (!users.find(u => u.email === 'admin@egyptiansteel.com')) {
+        users.push({
+          name: 'Admin User',
+          email: 'admin@egyptiansteel.com',
+          password: 'Admin@123',
+          department: 'IT',
+          employeeId: 'ES-001',
+          role: 'admin'
+        });
+        localStorage.setItem('es_users', JSON.stringify(users));
+      }
+
+      const user = users.find(u => u.email === email && u.password === password);
+
+      if (!email || !password) {
+        alert.classList.remove('d-none');
+        alertMsg.textContent = 'Please fill in all fields.';
+        return;
+      }
+
+      if (!user) {
+        alert.classList.remove('d-none');
+        alertMsg.textContent = 'Invalid email or password. Please try again.';
+        return;
+      }
+
+      // Store session
+      sessionStorage.setItem('es_current_user', JSON.stringify(user));
+      if (document.getElementById('rememberMe').checked) {
+        localStorage.setItem('es_remembered', JSON.stringify(user));
+      }
+
+      window.location.href = 'dashboard.html';
+    });
+
+    // Auto-fill from remembered
+    const remembered = localStorage.getItem('es_remembered');
+    if (remembered) {
+      const u = JSON.parse(remembered);
+      document.getElementById('email').value = u.email;
+      document.getElementById('rememberMe').checked = true;
+    }
+
+    // Redirect if already logged in
+    if (sessionStorage.getItem('es_current_user')) {
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+</body>
+</html>
